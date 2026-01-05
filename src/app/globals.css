@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #0f172a;
+  /* Stronger dark slate for readability */
+  --font-inter: "Inter", sans-serif;
+  --font-heading: "Outfit", sans-serif;
+
+  --glass-bg: rgba(255, 255, 255, 0.85);
+  /* Slightly more opaque */
+  --glass-border: rgba(255, 255, 255, 0.4);
+  --glass-shadow: 0 10px 40px -10px rgba(15, 23, 42, 0.1);
+}
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-heading);
+}
+
+@layer base {
+  body {
+    @apply bg-[#FDFCFE] text-slate-950 antialiased;
+    /* Darkest slate for body text */
+    background-image:
+      radial-gradient(at 0% 0%, rgba(139, 92, 246, 0.05) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, rgba(236, 72, 153, 0.05) 0px, transparent 50%);
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-2xl border border-white/30 shadow-xl;
+    box-shadow: var(--glass-shadow);
+  }
+
+  .mesh-gradient {
+    background: radial-gradient(at 0% 0%, #f5f3ff 0px, transparent 50%),
+      radial-gradient(at 100% 0%, #fff1f2 0px, transparent 50%),
+      radial-gradient(at 100% 100%, #fdf4ff 0px, transparent 50%),
+      radial-gradient(at 0% 100%, #eff6ff 0px, transparent 50%);
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-violet-700 to-pink-700 font-bold;
+  }
+
+  /* Utility for subtext that is still readable */
+  .text-description {
+    @apply text-slate-600 leading-relaxed;
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #020617;
+    --foreground: #f8fafc;
+  }
+}
